@@ -17,7 +17,9 @@ from datetime import datetime
 def load_data():
     """加载数据"""
     try:
-        df = pd.read_excel('data/数据可视化_补全(1).xlsx')
+        import os
+data_path = os.path.join(os.path.dirname(__file__), 'data', '数据可视化_补全(1).xlsx')
+df = pd.read_excel(data_path)
         df['年份'] = pd.to_datetime(df['发放日期'], format='%Y/%m/%d', errors='coerce').dt.year
         df['备案日期'] = pd.to_datetime(df['备案月份'], format='%b-%y', errors='coerce')
         df['备案年月'] = df['备案日期'].dt.to_period('M')
